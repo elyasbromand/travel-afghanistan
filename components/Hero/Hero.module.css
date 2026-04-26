@@ -1,0 +1,14 @@
+.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.heroVideoWrap{position:absolute;inset:0;z-index:0}
+.heroVideoWrap video{width:100%;height:100%;object-fit:cover;display:block}
+.heroFallback{position:absolute;inset:0;background:linear-gradient(135deg,#1a1208 0%,#0d1a15 40%,#120d0a 100%);z-index:0}
+.heroOverlay{position:absolute;inset:0;background:var(--color-overlay);z-index:1}
+.heroContent{position:relative;z-index:2;text-align:center;padding:0 20px;max-width:900px}
+.heroLabel{font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--color-accent);margin-bottom:24px;animation:heroFadeUp .8s .2s both}
+.heroTitle{font-family:var(--font-serif),serif;font-size:clamp(56px,9vw,120px);font-weight:300;line-height:1;color:#fff;margin-bottom:24px;animation:heroFadeUp .9s .45s both}
+.heroSub{font-size:clamp(13px,1.5vw,16px);color:rgba(245,240,235,.7);margin-bottom:44px;letter-spacing:.06em;animation:heroFadeUp .8s .7s both}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:16px 36px;border:1px solid rgba(255,255,255,.4)}
+.btnOutline{color:#fff}
+.heroCta{margin:0 auto;animation:heroFadeUp .8s .9s both}
+.heroScrollIndicator{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2}
+.heroScrollIndicator span{display:block;width:1px;height:60px;background:linear-gradient(to bottom,rgba(200,169,126,0),var(--color-accent));animation:scrollPulse 2s ease-in-out infinite}

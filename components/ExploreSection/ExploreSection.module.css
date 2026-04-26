@@ -1,0 +1,6 @@
+.explore{padding:var(--section-pad) 0}.container{max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x)}
+.exploreHeader{margin-bottom:56px}.sectionLabel{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent);margin-bottom:18px}.sectionTitle{font-family:var(--font-serif),serif;font-size:clamp(36px,5vw,62px);font-weight:300}
+.cardsScrollWrap{overflow-x:auto;scrollbar-width:none;cursor:grab;padding:0 var(--pad-x)}.cardsScrollWrap::-webkit-scrollbar{display:none}
+.cardsTrack{display:flex;gap:24px;width:max-content;padding-bottom:16px}
+.exploreFooter{margin-top:56px;padding:0 var(--pad-x)}
+.btn{display:inline-flex;padding:16px 36px;border:1px solid rgba(255,255,255,.4);font-size:11px;letter-spacing:.18em;text-transform:uppercase}

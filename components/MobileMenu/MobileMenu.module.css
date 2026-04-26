@@ -1,0 +1,82 @@
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(8, 8, 8, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.mobileMenu.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mobileClose {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.25s;
+  padding: 8px;
+}
+
+.mobileClose:hover {
+  color: var(--color-accent);
+}
+
+.mobileMenu ul {
+  list-style: none;
+  text-align: center;
+}
+
+.mobileMenu ul li {
+  overflow: hidden;
+}
+
+.mobileMenu ul li a {
+  display: block;
+  font-family: var(--font-serif), serif;
+  font-size: clamp(36px, 8vw, 56px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 10px 0;
+  letter-spacing: 0.04em;
+  transition: color 0.25s;
+  transform: translateY(30px);
+  opacity: 0;
+}
+
+.open ul li a {
+  animation: menuSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.mobileMenu ul li a:hover {
+  color: var(--color-accent);
+}
+
+.mobileMenuFooter {
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.mobileMenuFooter a {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+}

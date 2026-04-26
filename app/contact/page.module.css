@@ -1,0 +1,8 @@
+.container{max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x)}
+.contactHero{background:var(--color-surface);padding:clamp(120px,15vw,200px) 0 clamp(60px,8vw,100px);border-bottom:1px solid rgba(200,169,126,.15)}
+.contactHeroTitle{font-family:var(--font-serif),serif;font-size:clamp(48px,7vw,90px);font-weight:300;line-height:1.1}
+.sectionLabel{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent)}
+.contactSection{padding:var(--section-pad) 0}.contactGrid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.contactIntro{font-size:16px;color:rgba(245,240,235,.7);line-height:1.85;margin-bottom:48px}.contactDetail{margin-bottom:20px}.detailLabel{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-muted)}
+.detailValue{font-family:var(--font-serif),serif;font-size:18px}.contactQuote{margin-top:56px;padding-top:40px;border-top:1px solid rgba(200,169,126,.15)}.contactQuote p{font-family:var(--font-serif),serif;font-style:italic;font-size:22px}.contactQuote cite{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--color-accent)}
+@media(max-width:1024px){.contactGrid{grid-template-columns:1fr;gap:48px}}

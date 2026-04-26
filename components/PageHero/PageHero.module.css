@@ -1,0 +1,8 @@
+.pageHero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;overflow:hidden;padding-bottom:80px}
+.pageHeroBg{position:absolute;inset:0;z-index:0;background:var(--color-surface2)}
+.heroOverlay{position:absolute;inset:0;background:var(--color-overlay)}
+.placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3)}
+.pageHeroContent{position:relative;z-index:2;padding:0 var(--pad-x);max-width:var(--max-w);width:100%;margin:0 auto}
+.heroLabel{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--color-accent);animation:heroFadeUp .8s .2s both}
+.heroTitle{font-family:var(--font-serif),serif;font-size:clamp(42px,7vw,90px);font-weight:300;line-height:1.1;animation:heroFadeUp .9s .4s both}
+.heroSub{animation:heroFadeUp .8s .6s both}

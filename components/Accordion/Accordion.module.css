@@ -1,0 +1,7 @@
+.accordionList{max-width:820px}.accordionItem{border-bottom:1px solid rgba(255,255,255,.08)}
+.accordionHead{width:100%;background:transparent;border:none;color:var(--color-text);display:flex;justify-content:space-between;align-items:center;padding:24px 0;font-family:var(--font-serif),serif;font-size:22px;font-weight:300;text-align:left;cursor:pointer}
+.accordionHead svg{transition:transform .3s ease;color:var(--color-muted)}
+.accordionBody{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease}
+.open .accordionBody{max-height:300px;padding-bottom:24px}
+.open .accordionHead svg{transform:rotate(180deg);color:var(--color-accent)}
+.accordionBody p{font-size:14px;color:rgba(245,240,235,.65);line-height:1.85}

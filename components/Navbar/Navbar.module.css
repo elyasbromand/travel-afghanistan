@@ -1,0 +1,69 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px clamp(20px, 4vw, 60px);
+  transition: background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+}
+.scrolled {
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(200, 169, 126, 0.08);
+}
+.navLogo a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif), serif;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+}
+.logoIcon { color: var(--color-accent); }
+.navLinks {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.navLinks a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  position: relative;
+  padding-bottom: 4px;
+}
+.navLinks a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.navLinks a:hover::after, .navLinks a.active::after { width: 100%; }
+.active { color: #fff !important; }
+.navRight { display: flex; }
+.navWhatsapp { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.65); }
+.hamburger { display: none; flex-direction: column; gap: 5px; width: 40px; height: 40px; background: transparent; border: none; z-index: 1100; }
+.hamburger span { width: 26px; height: 1px; background: #fff; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 1024px) {
+  .navLinks, .navRight { display: none; }
+  .hamburger { display: flex; align-items: center; justify-content: center; cursor: pointer; }
+}

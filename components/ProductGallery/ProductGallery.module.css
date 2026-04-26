@@ -1,0 +1,4 @@
+.galleryMain{margin-bottom:16px}.galleryImg{position:relative;height:480px;background:var(--color-surface2)}
+.galleryThumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.thumb{height:90px;cursor:pointer;border:1px solid transparent;background:var(--color-surface2);color:var(--color-muted);font-size:11px}
+.active{border-color:var(--color-accent);color:var(--color-accent)}

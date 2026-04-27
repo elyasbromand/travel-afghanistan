@@ -6,45 +6,51 @@ import styles from "./ExploreSection.module.css";
 const trips = [
   {
     id: 1,
-    country: "France",
-    title: "The Lost Generation",
-    nights: "12 Nights",
-    imageSrc: "/assets/images/france.jpg",
+    region: "City Guide",
+    title: "Kabul in Your Pocket",
+    label: "Kabul",
+    imageSrc: "/assets/images/kabul.jpg",
+    instagramUrl: "https://www.instagram.com/p/DTpTDcgFrAl/...",
   },
   {
     id: 2,
-    country: "Brazil",
-    title: "The Rhythm of Water",
-    nights: "8 Nights",
-    imageSrc: "/assets/images/brazil.jpg",
+    region: "Community Impact",
+    title: "Your Purchase Gives Hope to the Child",
+    label: "Band-e Amir",
+    imageSrc: "/assets/images/bandamir.jpg",
+    instagramUrl: "https://www.instagram.com/reel/DS5jdiWD3FB/...",
   },
   {
     id: 3,
-    country: "Italy",
-    title: "Highlights of Italy: A Luxury Holiday in Rome, Florence & Venice",
-    nights: "9 Nights",
-    imageSrc: "/assets/images/italy.jpg",
+    region: "Local Network",
+    title: "One Card, Many Doors",
+    label: "Panjshir",
+    imageSrc: "/assets/images/panjshir.jpg",
+    instagramUrl: "https://www.instagram.com/p/DSHbozpjJF4/...",
   },
   {
     id: 4,
-    country: "Ecuador & The Galápagos",
-    title: "Ecuador & Galápagos: A Journey Into Nature",
-    nights: "13 Nights",
-    imageSrc: "/assets/images/ecuador.jpg",
+    region: "Trusted Partners",
+    title: "Trusted by Locals & Businesses",
+    label: "Bamyan",
+    imageSrc: "/assets/images/bamyan.jpg",
+    instagramUrl: "#",
   },
   {
     id: 5,
-    country: "Morocco",
-    title: "A Journey Into Morocco",
-    nights: "7 Nights",
-    imageSrc: "/assets/images/morocco.jpg",
+    region: "Culture & Heritage",
+    title: "Journeys Begin Where Culture Lives",
+    label: "Herat",
+    imageSrc: "/assets/images/herat.jpg",
+    instagramUrl: "https://www.instagram.com/reel/DTYUpftgKxu/...",
   },
   {
     id: 6,
-    country: "Kenya",
-    title: "Kenya: The Ultimate Family Safari",
-    nights: "8 Nights",
-    imageSrc: "/assets/images/kenya.jpg",
+    region: "Local Artisans",
+    title: "Support Afghan Artists & Local Businesses",
+    label: "Wakhan",
+    imageSrc: "/assets/images/wakhan.jpg",
+    instagramUrl: "https://www.instagram.com/p/DSRv1JYjJVi/...",
   },
 ];
 
@@ -84,16 +90,12 @@ export default function ExploreSection() {
         onMouseLeave={up}
       >
         {/* Left heading panel */}
-        <ScrollReveal className={styles.heading}>
-          <h2 className={styles.title}>
-            Explore
-            <br />
-            Our Trips
-          </h2>
+        <div className={styles.heading}>
+          <h2 className={styles.title}>Explore</h2>
           <p className={styles.sub}>
             Remarkable experiences to inspire the mind
           </p>
-        </ScrollReveal>
+        </div>
 
         {/* Cards */}
         <div className={styles.track}>
@@ -134,7 +136,14 @@ export default function ExploreSection() {
 
         {/* View All */}
         <div className={styles.viewAll}>
-          <button className={styles.viewAllBtn}>View All</button>
+          <a
+            href="https://www.instagram.com/travel__afghanistan"
+            target="_blank"
+            rel="noreferrer"
+            className={styles.viewAllBtn}
+          >
+            View all in Instagram
+          </a>
         </div>
       </div>
     </section>

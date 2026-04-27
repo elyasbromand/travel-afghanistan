@@ -1,5 +1,6 @@
 "use client";
 import { useRef } from "react";
+import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
 import styles from "./ExploreSection.module.css";
 
@@ -101,10 +102,12 @@ export default function ExploreSection() {
         <div className={styles.track}>
           {trips.map((trip) => (
             <div key={trip.id} className={styles.card}>
-              <img
+              <Image
                 src={trip.imageSrc}
                 alt={trip.title}
                 className={styles.cardImg}
+                width={300}
+                height={480}
                 draggable={false}
               />
               <div className={styles.overlay} />
@@ -119,10 +122,12 @@ export default function ExploreSection() {
 
           {/* Custom trips card */}
           <div className={`${styles.card} ${styles.customCard}`}>
-            <img
-              src="/assets/images/custom.jpg"
+            <Image
+              src="/assets/images/kabul.jpg"
               alt="Custom Trips"
               className={styles.cardImg}
+              width={300}
+              height={480}
               draggable={false}
             />
             <div className={styles.overlay} />

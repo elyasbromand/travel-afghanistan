@@ -6,9 +6,7 @@ export default function Hero() {
   return (
     <section className={styles.hero} id="hero">
       <div className={styles.heroVideoWrap}>
-        <video autoPlay muted loop playsInline>
-          <source src="/assets/video/hero-video.mp4" type="video/mp4" />
-        </video>
+        <div className={styles.heroBackground}></div>
         <div className={styles.heroOverlay}></div>
         <div className={styles.heroFallback}></div>
       </div>
@@ -28,13 +26,13 @@ export default function Hero() {
       <div className={styles.heroScrollIndicator}>
         <span></span>
         <div className={styles.heroContent}>
-        <Link
-          href="/#story"
-          className={`${styles.btn} ${styles.btnOutline} ${styles.heroCta}`}
-        >
-          Explore Afghanistan ↓
-        </Link>
-      </div>
+          <Link
+            href="/#story"
+            className={`${styles.btn} ${styles.btnOutline} ${styles.heroCta}`}
+          >
+            Explore Afghanistan ↓
+          </Link>
+        </div>
       </div>
     </section>
   );

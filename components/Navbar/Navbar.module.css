@@ -14,19 +14,19 @@
     backdrop-filter 0.4s ease;
 }
 .scrolled {
-  background: rgba(10, 10, 10, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding-top: 16px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(200, 169, 126, 0.08);
+  border-bottom: 1px solid rgba(31, 122, 70, 0.12);
 }
 .navLogo a {
   display: flex;
   align-items: center;
   gap: 10px;
   font-family: var(--font-serif), serif;
-  font-size: 22px;
+  font-size: 18px;
   letter-spacing: 0.2em;
 }
 .logoIcon {
@@ -41,11 +41,11 @@
   transform: translateX(-50%);
 }
 .navLinks a {
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(20, 64, 42, 0.9);
   position: relative;
   padding-bottom: 4px;
 }
@@ -64,7 +64,7 @@
   width: 100%;
 }
 .active {
-  color: #fff !important;
+  color: var(--color-accent) !important;
 }
 .navRight {
   display: flex;
@@ -73,9 +73,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 11px;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(20, 64, 42, 0.75);
 }
 .hamburger {
   display: none;
@@ -90,7 +90,7 @@
 .hamburger span {
   width: 26px;
   height: 1px;
-  background: #fff;
+  background: var(--color-text);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .open span:nth-child(1) {

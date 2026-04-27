@@ -1,5 +1,86 @@
-.wrap{padding:var(--section-pad) 0}.container{max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.bookImg{height:580px;background:var(--color-surface2);display:flex;align-items:center;justify-content:center;color:rgba(200,169,126,.35)}
-.label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent);margin-bottom:18px}.title{font-family:var(--font-serif),serif;font-size:clamp(36px,5vw,62px);font-weight:300;line-height:1.12;margin-bottom:24px}.desc{font-size:15px;color:rgba(245,240,235,.7);margin-bottom:32px}
-.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}.outline,.gold{padding:16px 36px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}.outline{border:1px solid rgba(255,255,255,.4)}.gold{background:var(--color-accent);color:#0a0a0a}
-@media(max-width:1024px){.grid{grid-template-columns:1fr}.bookImg{height:400px}}
+.wrap {
+  padding: var(--section-pad) 0;
+}
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.bookImgContainer {
+  height: 580px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(200, 169, 126, 0.12);
+}
+
+.bookImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: var(--font-serif), serif;
+  font-size: clamp(36px, 5vw, 62px);
+  font-weight: 300;
+  line-height: 1.12;
+  margin-bottom: 24px;
+}
+
+.desc {
+  font-size: 15px;
+  color: rgba(245, 240, 235, 0.7);
+  margin-bottom: 32px;
+}
+
+.btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.outline,
+.gold {
+  padding: 16px 36px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.outline {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.gold {
+  background: var(--color-accent);
+  color: #0a0a0a;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bookImgContainer {
+    height: 400px;
+  }
+}

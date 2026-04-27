@@ -1,7 +1,55 @@
-.quoteSection{position:relative;padding:clamp(100px,14vw,180px) 0;background:#080808;overflow:hidden}
-.quoteBgOverlay{position:absolute;inset:0;background:rgba(8,8,8,.88)}
-.quoteContainer{position:relative;z-index:1;text-align:center;max-width:860px;margin:0 auto;padding:0 var(--pad-x)}
-.quoteMark{font-family:var(--font-serif),serif;font-size:260px;line-height:.6;color:rgba(200,169,126,.1);position:absolute;top:-40px;left:50%;transform:translateX(-50%)}
-.quoteText{font-family:var(--font-serif),serif;font-style:italic;font-size:clamp(32px,5vw,64px);font-weight:300;line-height:1.25;margin-bottom:32px}
-.quoteAttr{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--color-muted);font-style:normal}
-.goldLineBottom{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:80px;height:1px;background:var(--color-accent)}
+.quoteSection {
+  position: relative;
+  padding: clamp(100px, 14vw, 180px) 0;
+  background: var(--color-surface2);
+  overflow: hidden;
+}
+.quoteBgOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+}
+.quoteContainer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+.quoteMark {
+  font-family: var(--font-serif), serif;
+  font-size: 260px;
+  line-height: 0.6;
+  color: rgba(31, 122, 70, 0.12);
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.quoteText {
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.25;
+  margin-bottom: 32px;
+  color: var(--color-text);
+}
+.quoteAttr {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-style: normal;
+}
+.goldLineBottom {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 1px;
+  background: var(--color-accent);
+}

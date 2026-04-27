@@ -1,50 +1,117 @@
-.explore {
-  padding: var(--section-pad) 0;
-}
-.container {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 var(--pad-x);
-}
-.exploreHeader {
-  margin-bottom: 56px;
-}
-.sectionLabel {
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: 18px;
-}
-.sectionTitle {
-  font-family: var(--font-serif), serif;
-  font-size: clamp(36px, 5vw, 62px);
-  font-weight: 300;
-}
-.cardsScrollWrap {
+.explore { background: #1a1a1a; overflow: hidden; }
+
+/* Scroll container — holds heading + cards + view-all in one horizontal row */
+.scrollWrap {
+  display: flex;
+  align-items: center;
   overflow-x: auto;
   scrollbar-width: none;
   cursor: grab;
-  padding: 0 var(--pad-x);
+  padding: 60px 0 60px 48px;
+  gap: 0;
+  user-select: none;
 }
-.cardsScrollWrap::-webkit-scrollbar {
-  display: none;
-}
-.cardsTrack {
-  display: flex;
-  gap: 24px;
-  width: max-content;
-  padding-bottom: 16px;
-}
-.exploreFooter {
-  margin-top: 56px;
-  padding: 0 var(--pad-x);
-}
-.btn {
-  display: inline-flex;
-  padding: 16px 36px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+.scrollWrap::-webkit-scrollbar { display: none; }
+.scrollWrap.dragging { cursor: grabbing; }
+
+/* Left heading */
+.heading { min-width: 260px; max-width: 260px; flex-shrink: 0; padding-right: 48px; }
+.title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 700;
+  color: #fff;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  margin-bottom: 16px;
 }
+.sub { font-style: italic; font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+/* Cards row */
+.track { display: flex; gap: 16px; padding-right: 48px; flex-shrink: 0; }
+
+/* Individual card */
+.card {
+  position: relative;
+  width: 300px;
+  height: 480px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.card:hover { transform: scale(1.02); }
+.cardImg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.65) 70%, rgba(0,0,0,0.88) 100%);
+}
+.nights {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.cardBottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 22px 24px; }
+.country { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 8px; }
+.cardTitle {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+/* Custom (Create Your Own) card */
+.customTitle {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+/* Shared outlined button */
+.btn {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid rgba(255,255,255,0.6);
+  background: transparent;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.9); }
+
+/* View All button — vertically centred, not inside a card */
+.viewAll { display: flex; align-items: center; justify-content: center; height: 480px; flex-shrink: 0; padding: 0 40px; }
+.viewAllBtn {
+  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent;
+  color: #fff;
+  padding: 14px 28px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.viewAllBtn:hover { background: rgba(255,255,255,0.08); }

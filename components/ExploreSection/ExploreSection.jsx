@@ -1,63 +1,57 @@
 "use client";
 import { useRef } from "react";
 import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
-import TripCard from "@/components/TripCard/TripCard";
 import styles from "./ExploreSection.module.css";
-import { INSTAGRAM_URL } from "@/lib/config";
 
 const trips = [
   {
     id: 1,
-    title: "Kabul in Your Pocket",
-    sub: "Safety insights, local knowledge, and trusted recommendations.",
-    instagramUrl:
-      "https://www.instagram.com/p/DTpTDcgFrAl/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    imageSrc: "/assets/images/kabul.jpg",
+    country: "France",
+    title: "The Lost Generation",
+    nights: "12 Nights",
+    imageSrc: "/assets/images/france.jpg",
   },
   {
     id: 2,
-    title: "Your purchase gives hope to the child",
-    sub: `Your journey creates opportunity where it’s needed most.`,
-    instagramUrl:
-      "https://www.instagram.com/reel/DS5jdiWD3FB/?utm_source=ig_web_copy_link",
-    imageSrc: "/assets/images/bandamir.jpg",
+    country: "Brazil",
+    title: "The Rhythm of Water",
+    nights: "8 Nights",
+    imageSrc: "/assets/images/brazil.jpg",
   },
   {
     id: 3,
-    title: "One Card Many Doors",
-    sub: "Trusted local partners across Kabul.",
-    instagramUrl:
-      "https://www.instagram.com/p/DSHbozpjJF4/?utm_source=ig_web_copy_link",
-    imageSrc: "/assets/images/panjshir.jpg",
+    country: "Italy",
+    title: "Highlights of Italy: A Luxury Holiday in Rome, Florence & Venice",
+    nights: "9 Nights",
+    imageSrc: "/assets/images/italy.jpg",
   },
   {
     id: 4,
-    title: "Trusted by Locals & Businesses",
-    sub: "Recognized by local partners and trusted businesses.",
-    instagramUrl: "#",
-    imageSrc: "/assets/images/bamyan.jpg",
+    country: "Ecuador & The Galápagos",
+    title: "Ecuador & Galápagos: A Journey Into Nature",
+    nights: "13 Nights",
+    imageSrc: "/assets/images/ecuador.jpg",
   },
   {
     id: 5,
-    title: "Journeys begin where culture lives.",
-    sub: "Explore the rich tapestry of Afghan culture, from bustling bazaars to serene landscapes.",
-    instagramUrl:
-      "https://www.instagram.com/reel/DTYUpftgKxu/?utm_source=ig_web_copy_link",
-    imageSrc: "/assets/images/herat.jpg",
+    country: "Morocco",
+    title: "A Journey Into Morocco",
+    nights: "7 Nights",
+    imageSrc: "/assets/images/morocco.jpg",
   },
   {
     id: 6,
-    title: "Support afghan artists and local small businesses.",
-    sub: "Your purchase directly supports Afghan artists and local business.",
-    instagramUrl:
-      "https://www.instagram.com/p/DSRv1JYjJVi/?utm_source=ig_web_copy_link",
-    imageSrc: "/assets/images/wakhan.jpg",
+    country: "Kenya",
+    title: "Kenya: The Ultimate Family Safari",
+    nights: "8 Nights",
+    imageSrc: "/assets/images/kenya.jpg",
   },
 ];
 
 export default function ExploreSection() {
   const trackRef = useRef(null);
   const state = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
+
   const down = (e) => {
     const t = trackRef.current;
     state.current = {
@@ -65,48 +59,83 @@ export default function ExploreSection() {
       startX: e.pageX - t.offsetLeft,
       scrollLeft: t.scrollLeft,
     };
+    t.classList.add(styles.dragging);
   };
   const up = () => {
     state.current.isDown = false;
+    trackRef.current?.classList.remove(styles.dragging);
   };
   const move = (e) => {
-    const t = trackRef.current;
-    if (!state.current.isDown || !t) return;
+    if (!state.current.isDown || !trackRef.current) return;
     e.preventDefault();
-    const x = e.pageX - t.offsetLeft;
-    t.scrollLeft = state.current.scrollLeft - (x - state.current.startX) * 1.6;
+    const x = e.pageX - trackRef.current.offsetLeft;
+    trackRef.current.scrollLeft =
+      state.current.scrollLeft - (x - state.current.startX) * 1.5;
   };
+
   return (
-    <section className={styles.explore} id="explore">
-      <div className={styles.container}>
-        <ScrollReveal className={styles.exploreHeader}>
-          <p className={styles.sectionLabel}>EXPLORE AFGHANISTAN</p>
-          <h2 className={styles.sectionTitle}>Moments From the Field</h2>
-        </ScrollReveal>
-      </div>
+    <section className={styles.explore}>
       <div
         ref={trackRef}
-        className={styles.cardsScrollWrap}
+        className={styles.scrollWrap}
         onMouseDown={down}
         onMouseMove={move}
         onMouseUp={up}
         onMouseLeave={up}
       >
-        <div className={styles.cardsTrack}>
-          {trips.map((trip, i) => (
-            <TripCard key={trip.id} {...trip} delay={i * 0.1} />
+        {/* Left heading panel */}
+        <ScrollReveal className={styles.heading}>
+          <h2 className={styles.title}>
+            Explore
+            <br />
+            Our Trips
+          </h2>
+          <p className={styles.sub}>
+            Remarkable experiences to inspire the mind
+          </p>
+        </ScrollReveal>
+
+        {/* Cards */}
+        <div className={styles.track}>
+          {trips.map((trip) => (
+            <div key={trip.id} className={styles.card}>
+              <img
+                src={trip.imageSrc}
+                alt={trip.title}
+                className={styles.cardImg}
+                draggable={false}
+              />
+              <div className={styles.overlay} />
+              <span className={styles.nights}>{trip.nights}</span>
+              <div className={styles.cardBottom}>
+                <p className={styles.country}>{trip.country}</p>
+                <h3 className={styles.cardTitle}>{trip.title}</h3>
+                <button className={styles.btn}>Explore Trip</button>
+              </div>
+            </div>
           ))}
+
+          {/* Custom trips card */}
+          <div className={`${styles.card} ${styles.customCard}`}>
+            <img
+              src="/assets/images/custom.jpg"
+              alt="Custom Trips"
+              className={styles.cardImg}
+              draggable={false}
+            />
+            <div className={styles.overlay} />
+            <span className={styles.nights}>Custom Trips</span>
+            <div className={styles.cardBottom}>
+              <h3 className={styles.customTitle}>Create Your Own Itinerary</h3>
+              <button className={styles.btn}>Create Trip</button>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className={styles.exploreFooter}>
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.btn}
-        >
-          View All on Instagram →
-        </a>
+
+        {/* View All */}
+        <div className={styles.viewAll}>
+          <button className={styles.viewAllBtn}>View All</button>
+        </div>
       </div>
     </section>
   );

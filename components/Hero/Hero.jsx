@@ -27,14 +27,14 @@ export default function Hero() {
       </div>
       <div className={styles.heroScrollIndicator}>
         <span></span>
-      </div>
-      <div className={styles.heroContent}>
+        <div className={styles.heroContent}>
         <Link
           href="/#story"
           className={`${styles.btn} ${styles.btnOutline} ${styles.heroCta}`}
         >
           Explore Afghanistan ↓
         </Link>
+      </div>
       </div>
     </section>
   );

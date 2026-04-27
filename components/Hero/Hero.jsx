@@ -14,11 +14,28 @@ export default function Hero() {
       </div>
       <div className={styles.heroContent}>
         <p className={styles.heroLabel}>DISCOVER AFGHANISTAN</p>
-        <h1 className={styles.heroTitle}>Where the Ancient<br />World Still<br />Breathes</h1>
-        <p className={styles.heroSub}>Your expert-guided journey through the heart of Central Asia.</p>
-        <Link href="/#story" className={`${styles.btn} ${styles.btnOutline} ${styles.heroCta}`}>Explore Afghanistan ↓</Link>
+        <h1 className={styles.heroTitle}>
+          Where the Ancient
+          <br />
+          World Still
+          <br />
+          Breathes
+        </h1>
+        <p className={styles.heroSub}>
+          Your expert-guided journey through the heart of Central Asia.
+        </p>
       </div>
-      <div className={styles.heroScrollIndicator}><span></span></div>
+      <div className={styles.heroScrollIndicator}>
+        <span></span>
+      </div>
+      <div className={styles.heroContent}>
+        <Link
+          href="/#story"
+          className={`${styles.btn} ${styles.btnOutline} ${styles.heroCta}`}
+        >
+          Explore Afghanistan ↓
+        </Link>
+      </div>
     </section>
   );
 }
